@@ -44,6 +44,7 @@ import AntigravityTerminalVisualization from "@/components/AntigravityTerminalVi
 import AntigravityCreateFileVisualization from "@/components/AntigravityCreateFileVisualization";
 import AIDataAnalyticsEvidencePanel from "@/components/AIDataAnalyticsEvidencePanel";
 import PythonForgeLab from "@/components/PythonForgeLab";
+import ShipItGameEmbed from "@/components/ShipItGameEmbed";
 import CAIOActivityTemplateDownload from "@/components/CAIOActivityTemplateDownload";
 import CAIOPathAssessment from "@/components/CAIOPathAssessment";
 import CAIOEvidencePanel from "@/components/CAIOEvidencePanel";
@@ -63,6 +64,7 @@ import { getPythonForgeActivityForModule } from "@/lib/pythonForgeActivities";
 import { getPy30ActivityForModule } from "@/lib/py30Activities";
 import { getCAIOActivityTemplateForModule } from "@/lib/caioActivityTemplates";
 import { getGameDesignInteractionForModule } from "@/lib/gameDesignCourse";
+import { isShipItGameLesson } from "@/lib/shipItGame";
 import { getVideoPlayback } from "@/lib/embedContent";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Link } from "wouter";
@@ -175,6 +177,7 @@ export default function LearnCourse({ params }: Props) {
     course?.slug,
     activeModule?.title
   );
+  const isShipItGame = isShipItGameLesson(course?.slug, activeModule?.title);
   const videoSources = activeModule
     ? Array.isArray(activeModule.videoUrls) && activeModule.videoUrls.length > 0
       ? activeModule.videoUrls
@@ -461,6 +464,12 @@ export default function LearnCourse({ params }: Props) {
                             Interactive Coding Lab · Embedded Antigravity coding lab below
                           </div>
                         )}
+                        {isShipItGame && (
+                          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-cyan-600/25 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">
+                            <span className="h-2 w-2 rounded-full bg-cyan-500" aria-hidden="true" />
+                            Interactive Game · Embedded ShipIt game below
+                          </div>
+                        )}
                       </div>
                       {!isModuleCompleted(activeModule.id) &&
                         hasCourseAccess && (
@@ -500,7 +509,7 @@ export default function LearnCourse({ params }: Props) {
                     </div>
 
                     {/* Video Module */}
-                    {activeModule.type === "video" && videoPlaybacks.length > 0 && (
+                    {activeModule.type === "video" && videoPlaybacks.length > 0 && !isShipItGame && (
                       <div className="mb-6 space-y-4">
                         {videoPlaybacks.map((videoPlayback, index) => (
                           <div key={`${videoPlayback.src}-${index}`} className="overflow-hidden rounded-xl bg-black aspect-video">
@@ -528,6 +537,8 @@ export default function LearnCourse({ params }: Props) {
                         title={activeModule.title}
                       />
                     )}
+
+                    {isShipItGame && <ShipItGameEmbed />}
 
                     {/* Source-authored Cube move cards become interactive step-by-step practice labs. */}
                     {guidedMoveLabs.length > 0 && (
