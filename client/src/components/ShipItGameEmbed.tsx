@@ -17,7 +17,7 @@ export default function ShipItGameEmbed() {
               Interactive ShipIt game
             </h3>
             <p className="mt-1 text-sm leading-5 text-slate-300">
-              Play the Full-Stack Sprint and make the project decisions for PeerPal.
+              Play the Full-Stack Sprint and guide an individual TECH460 senior building BookNook, an ecommerce bookstore.
             </p>
           </div>
         </div>
