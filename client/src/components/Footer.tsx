@@ -109,7 +109,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/courses" className="hover:text-white transition-colors">Browse Courses</Link></li>
               <li><Link href="/dashboard" className="hover:text-white transition-colors">My Learning</Link></li>
-              <li><Link href="/trainer" className="hover:text-white transition-colors">Teach on SkillSphere</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><a href="https://www.drvickitechtalk.org/" target="_blank" rel="noreferrer" className="font-medium text-blue-300 hover:text-blue-200 transition-colors">Dr. Vicki's Tech Talk ↗</a></li>
             </ul>
