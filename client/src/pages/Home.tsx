@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowRight, BookOpen, Users, Award, TrendingUp, Star, CheckCircle,
-  Play, MessageSquare, BarChart3, Shield, Zap, Globe
+  Play, MessageSquare, BarChart3, Shield, Zap, Globe, Gift
 } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useCallback, useRef } from "react";
@@ -512,6 +512,36 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Holiday Promotion ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-y border-[#F5B942]/35 bg-gradient-to-r from-[#fff7e6] via-white to-[#fff1f2]">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#F5B942]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-12 h-44 w-44 rounded-full bg-[#c92a3a]/10 blur-3xl" />
+        <div className="container relative py-6 md:py-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#c92a3a] text-white shadow-md sm:flex">
+                <Gift className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="mb-1 flex flex-wrap items-center gap-2">
+                  <Badge className="border-[#c92a3a]/20 bg-[#c92a3a]/10 text-[#a51f2d]">Holiday promotion</Badge>
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b77900]">All published courses</span>
+                </div>
+                <h2 className="text-xl font-bold tracking-tight text-[#1e3a6e] md:text-2xl">Make learning your holiday advantage.</h2>
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 md:text-base">
+                  Explore Python Forge or any SkillSphere course, then use code <strong className="font-bold text-[#1e3a6e]">HappyHolidays37</strong> in Stripe Checkout to save <strong className="font-bold text-[#c92a3a]">37%</strong> across all published courses. Valid through December 31, 2026 at 11:59 PM.
+                </p>
+              </div>
+            </div>
+            <Button asChild className="shrink-0 bg-[#c92a3a] text-white shadow-sm hover:bg-[#a51f2d]">
+              <Link href="/courses/python-forge-learn-by-building">
+                Explore Python Forge <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
