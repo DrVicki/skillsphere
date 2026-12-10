@@ -34,7 +34,6 @@ export default function CourseCard({
   enrollmentCount,
   totalModules,
   totalDuration,
-  trainerName,
 }: CourseCardProps) {
   function formatDuration(minutes: number): string {
     if (minutes < 60) return `${minutes}m`;
@@ -140,9 +139,7 @@ export default function CourseCard({
         <h3 className="font-semibold text-foreground text-sm leading-snug mb-1.5 line-clamp-2 group-hover:text-primary transition-colors duration-200">
           {title}
         </h3>
-        {trainerName && (
-          <p className="text-xs text-muted-foreground mb-2">by {trainerName}</p>
-        )}
+        <p className="text-xs text-muted-foreground mb-2">by Dr. Vicki Bealman</p>
 
         {/* Difficulty + Duration tags */}
         <div className="flex flex-wrap items-center gap-1.5 mb-2">
