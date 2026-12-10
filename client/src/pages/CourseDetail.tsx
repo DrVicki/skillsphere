@@ -17,6 +17,8 @@ import { Link, useLocation } from "wouter";
 
 interface Props { params: { slug: string } }
 
+const GLOBAL_PROMOTION_CODE = "HappyHolidays37";
+
 export default function CourseDetail({ params }: Props) {
   const { isAuthenticated } = useAuth();
   const [, navigate] = useLocation();
@@ -135,7 +137,7 @@ export default function CourseDetail({ params }: Props) {
                   </Button>
                   {!course.isFree && (
                     <p className="mt-2 text-center text-xs text-muted-foreground">
-                      Promotion codes can be entered securely after checkout opens.
+                      Use promotion code <strong className="text-foreground">{GLOBAL_PROMOTION_CODE}</strong> in Stripe Checkout.
                     </p>
                   )}
                 </>
